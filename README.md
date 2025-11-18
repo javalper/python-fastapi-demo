@@ -1,6 +1,6 @@
 # Python FastAPI Demo
 
-A minimal Python FastAPI project with one GET endpoint that returns a simple JSON message.
+A Python FastAPI project with a compound interest calculator web application.
 
 ## Prerequisites
 
@@ -48,6 +48,17 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 For production deployment, consider using a process manager like systemd or supervisor to keep the application running.
 
+## Features
+
+### Compound Interest Calculator
+
+A web-based calculator that computes compound interest based on:
+- Principal amount
+- Annual interest rate
+- Time period (years, months, days)
+
+Access the calculator at: `http://localhost:8000/calculator`
+
 ## API Endpoints
 
 ### GET /
@@ -61,14 +72,54 @@ Returns a simple JSON message.
 }
 ```
 
-## Testing the API
+### GET /calculator
 
-You can test the endpoint using curl:
-```bash
-curl http://localhost:8000/
+Returns the compound interest calculator web page.
+
+### POST /calculate-compound-interest
+
+Calculates compound interest based on the provided parameters.
+
+**Request Body:**
+```json
+{
+  "principal": 10000,
+  "annual_rate": 15,
+  "years": 2,
+  "months": 6,
+  "days": 0
+}
 ```
 
-Or visit `http://localhost:8000/docs` to access the interactive API documentation (Swagger UI).
+**Response:**
+```json
+{
+  "principal": 10000,
+  "annual_rate": 15,
+  "time_period": {
+    "years": 2,
+    "months": 6,
+    "days": 0,
+    "total_years": 2.5
+  },
+  "final_amount": 14182.23,
+  "interest_earned": 4182.23
+}
+```
+
+## Testing the API
+
+You can test the endpoints using curl:
+```bash
+curl http://localhost:8000/
+curl -X POST http://localhost:8000/calculate-compound-interest \
+  -H "Content-Type: application/json" \
+  -d '{"principal": 10000, "annual_rate": 15, "years": 2, "months": 6, "days": 0}'
+```
+
+Or visit:
+- `http://localhost:8000/calculator` for the web calculator
+- `http://localhost:8000/docs` for the interactive API documentation (Swagger UI)
 
 ## Production Considerations
 
